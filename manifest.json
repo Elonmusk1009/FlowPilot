@@ -1,0 +1,37 @@
+{
+   "manifest_version": 3,
+   "name": "FlowPilot - Auto Batch Generator on Google Flow",
+   "version": "2.0.0",
+   "description": "Clean, open-source batch image & video generator for Google Flow.",
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [
+      {
+         "js": [ "content-main.js" ],
+         "matches": [ "https://labs.google/fx/*/tools/flow*", "https://labs.google/fx/tools/flow*" ],
+         "run_at": "document_start",
+         "world": "MAIN"
+      },
+      {
+         "js": [ "content.js" ],
+         "matches": [ "https://labs.google/fx/*/tools/flow*", "https://labs.google/fx/tools/flow*" ],
+         "run_at": "document_start",
+         "world": "ISOLATED"
+      }
+   ],
+   "host_permissions": [ "https://labs.google/*", "https://aisandbox-pa.googleapis.com/*" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+   },
+   "permissions": [ "sidePanel", "scripting", "storage", "tabs", "downloads", "activeTab" ],
+   "action": {
+      "default_title": "Open FlowPilot"
+   },
+   "side_panel": {
+      "default_path": "sidepanel.html"
+   }
+}
